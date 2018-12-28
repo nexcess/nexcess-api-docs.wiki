@@ -175,6 +175,9 @@ curl -i https://portal.aavila.nxswd.net/api/v1/invoice \
 
 **Success - 200**
 ```
+Content-range: items <int first>-<int last>/<int total>
+```
+```
 [
   {
     'id': <int>,
