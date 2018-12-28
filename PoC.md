@@ -2,7 +2,7 @@ These are the endpoints documented for the NocWorx `/api`. Each Endpoint documen
 
 - [Log In](#log-in)
 - [Show Invoice](#show-invoice)
-- [List Invoices](#list-invoices)
+- [List Invoices](#list-invoices) * _Update: now supports pagination and sorting_
 
 Currently, the API returns a number of headers that will not be included in the released version. This is due to server environment where the demo is currently hosted. The final list of response headers has not yet been finalized, but will be added to this document as decisions are made.
 
@@ -62,12 +62,12 @@ curl -i -X POST https://portal.aavila.nxswd.net/api/v1/login \
 ## Show Invoice
 
 ### `GET /v1/invoice/{id}`
-This endpoint will return a specific invoice.
+This endpoint will return a specific invoice.  Currently, invoices 200-327 exist; all other `id`s will return a 404 Not Found.
 
 #### Example
 
 ```
-curl -i https://portal.aavila.nxswd.net/api/v1/invoice/2345 \
+curl -i https://portal.aavila.nxswd.net/api/v1/invoice/203 \
   -H 'Content-type: application/json' \
   -H 'Accept: application/json' \
   -H 'Authorization: Bearer asdf123ghjk.qwer456tyui789opl00zxcvbnm.qazwsxc449vs8sdgv'
@@ -151,7 +151,7 @@ This will be returned if the invoice requested does not belong to the account th
 
 ### `GET /v1/invoice`
 
-This endpoint will return a paginated list of invoices belonging to the account that holds the bearer token.
+This endpoint will return a paginated list of invoices belonging to the account that holds the bearer token.  The demo client has 127 invoices which may be sorted ascending/descending by field name.
 
 ### Example
 
@@ -162,9 +162,14 @@ curl -i https://portal.aavila.nxswd.net/api/v1/invoice \
   -H 'Authorization: Bearer asdf123ghjk.qwer456tyui789opl00zxcvbnm.qazwsxc449vs8sdgv'
 ```
 
-### Parameters
+#### Parameters
 
-NONE
+|Name|Type|Description|
+|----|----|-----------|
+|`sort`|String|Sort direction: one of `ASC`(default)\|`DESC`|
+|`sortBy`|String|Name of field to sort by: one of `id`(default)\|`identity`\|`status`\|`invoice_date`\|`total`\|`due_date`\|`due`.|
+|`page`|Integer|Pagination offset (defaults to `1`)|
+|`pageSize`|Integer|Number of results to include per page (defaults to `100`)|
 
 ### Payloads
 
