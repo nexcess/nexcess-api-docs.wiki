@@ -156,7 +156,19 @@ This endpoint will return a paginated list of invoices belonging to the account 
 ### Example
 
 ```
-curl -i https://portal.aavila.nxswd.net/api/v1/invoice \
+curl -i 'https://portal.aavila.nxswd.net/api/v1/invoice?pageSize=25&page=1' \
+  -H 'Content-type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer asdf123ghjk.qwer456tyui789opl00zxcvbnm.qazwsxc449vs8sdgv'
+```
+```
+curl -i 'https://portal.aavila.nxswd.net/api/v1/invoice?pageSize=25&page=1&sort=DESC' \
+  -H 'Content-type: application/json' \
+  -H 'Accept: application/json' \
+  -H 'Authorization: Bearer asdf123ghjk.qwer456tyui789opl00zxcvbnm.qazwsxc449vs8sdgv'
+```
+```
+curl -i 'https://portal.aavila.nxswd.net/api/v1/invoice?pageSize=25&page=1&sort=DESC&sortBy=due' \
   -H 'Content-type: application/json' \
   -H 'Accept: application/json' \
   -H 'Authorization: Bearer asdf123ghjk.qwer456tyui789opl00zxcvbnm.qazwsxc449vs8sdgv'
