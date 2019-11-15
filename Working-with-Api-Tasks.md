@@ -10,9 +10,9 @@ For example, all GET requests (such as `GET cloud-account/12345` or `GET api-tok
 
 In an asynchronous request, the request causes an _api task_ to be created and processed later, and the response will include information about that api task.
 
-For example, nearly all non-GET requests (such as `POST ssh-key` or `DELETE api-token/6789`) are asynchronous, and the Api response will use the http status 202 "Accepted" to indicate that it's recieved your instructions and begun working on them.
+For example, nearly all non-GET requests (such as `POST ssh-key` or `DELETE api-token/6789`) are asynchronous, and the Api response will use the http status 202 "Accepted" to indicate that it's received your instructions and begun working on them.
 
-Note, while "Accepted" means your request seems to be correct, it does not guarantee the task will be completed successfuly. You need to check on the result once it's done. Progress can be monitored in two ways: by _polling_ the api-task endpoint, or by subscribing to _websocket notifications_.
+Note, while "Accepted" means your request seems to be reasonable and correct, it does not guarantee the task will be completed successfully. You need to check on the result once it's done. Progress can be monitored in two ways: by _polling_ the api-task endpoint, or by subscribing to _websocket notifications_.
 
 ### Polling
 
@@ -122,9 +122,11 @@ The portal website subscribes to all notifications that are applicable to the lo
 
 The specifics of the update are found in the event `data` object. Some items of interest:
 
-- `action`: this is the action that the task performs. it is generally in the form `{resource type}:{action}`, e.g., `cloud-server:reboot`.
+- `action`: this is the action that the task performs.
+  it is generally in the form `{resource type}:{action}`, e.g., `cloud-server:reboot`.
 - `status`: this indicates the progress of the api task; one of the statuses described above.
-- `resource_scope`: the type of resource the task operates on. note, this is nocworx's "event scope," not the api's "resource name." these are often the same, but vary in some cases (e.g., the api says "cloud-account" where nocworx says "virt-guest-cloud").
+- `resource_scope`: the type of resource the task operates on.
+  note, this is nocworx's "event scope," not the api's "resource name." these are often the same, but vary in some cases (e.g., the api says "cloud-account" where nocworx says "virt-guest-cloud").
 - `resource_id`: the system id of the resource the task operates on.
 
 How you find the right notification depends on what you're interested in. If you want:
