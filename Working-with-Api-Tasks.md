@@ -123,9 +123,11 @@ The portal website subscribes to all notifications that are applicable to the lo
 The specifics of the update are found in the event `data` object. Some items of interest:
 
 - `action`: this is the action that the task performs.
+
   it is generally in the form `{resource type}:{action}`, e.g., `cloud-server:reboot`.
 - `status`: this indicates the progress of the api task; one of the statuses described above.
 - `resource_scope`: the type of resource the task operates on.
+
   note, this is nocworx's "event scope," not the api's "resource name." these are often the same, but vary in some cases (e.g., the api says "cloud-account" where nocworx says "virt-guest-cloud").
 - `resource_id`: the system id of the resource the task operates on.
 
