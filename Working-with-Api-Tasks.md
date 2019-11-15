@@ -1,5 +1,3 @@
-# Working with Api Tasks
-
 Requests to the new API can fall into one of two general types: _synchronous_ and _asynchronous_.
 
 ## Synchronous Requests
