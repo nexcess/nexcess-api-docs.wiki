@@ -97,8 +97,8 @@ The portal website subscribes to all notifications that are applicable to the lo
     "event": "api-task:update",
     "data":
     {
-      "task_id": 678,
-      "uuid": "f5e7a4cb-b749-0814-850c-2704ff71cd98",
+      "task_id": 1234,
+      "uuid": "abcdef12-3456-0789-0abc-def123456789",
       "action": "cloud-account:set-newrelic-key",
       "request_date": 1573764863,
       "api_version": "0.2.0",
@@ -106,12 +106,12 @@ The portal website subscribes to all notifications that are applicable to the lo
       "status": "success",
       "resolved_date": 1573764904,
       "agent_id": 0,
-      "user_id": 12345,
-      "client_id": 98765,
+      "user_id": 98765,
+      "client_id": 23456,
       "errors_json": "",
       "resource_scope": "virt-guest-cloudaccount",
-      "resource_id": 1234,
-      "id": 678,
+      "resource_id": 5678,
+      "id": 1234,
       "identity": "cloud-account:set-newrelic-key (success)",
       "is_real": true,
       "meta": { "scope": "api-task" }
