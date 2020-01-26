@@ -12,7 +12,8 @@ environment:
       - role: "lb"
         image: "< openstack image name >"
         flavor: "< openstack flavor >"
-        public_ip: true
+        public_ip: true # if omitted - defaults to false
+        hostname: "lb01.lwclient.net" # if omitted will be auto-generated
         cloudinit:
           ssh_authorized_keys:
             - "< key >"
