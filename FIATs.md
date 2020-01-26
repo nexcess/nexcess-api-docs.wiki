@@ -17,8 +17,6 @@ environment:
         cloudinit:                        # optional: default=<none>
           runcmd:
             - "< cmd >"
-          bootcmd:
-            - "< cmd >"
       - role: "fs"
         image: "< openstack image name >"
         flavor: "< openstack flavor >"
