@@ -9,23 +9,25 @@ Needing a way to express both cloud creation and orchestration in a single succi
 environment:
   hardware:
     servers:
-      - role: "fs"
-        image: "< openstack image name >"
-        flavor: "< openstack flavor >"
-        public_ip: false
-      - role: "web"
-        image: "< openstack image name >"
-        flavor: "< openstack flavor >"
-        public_ip: false
-        quantity: 3
-      - role: "db"
-        image: "< openstack image name >"
-        flavor: "< openstack flavor >"
-        public_ip: false
       - role: "lb"
         image: "< openstack image name >"
         flavor: "< openstack flavor >"
         public_ip: true
+        cloudinit:
+          ssh_authorized_keys:
+            - "< key >"
+          runcmd:
+            - "< cmd >"
+      - role: "fs"
+        image: "< openstack image name >"
+        flavor: "< openstack flavor >"
+      - role: "web"
+        image: "< openstack image name >"
+        flavor: "< openstack flavor >"
+        quantity: 3
+      - role: "db"
+        image: "< openstack image name >"
+        flavor: "< openstack flavor >"
 ```
 
 ### V1 Format [Managed Apps]
