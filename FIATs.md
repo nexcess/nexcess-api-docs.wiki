@@ -15,8 +15,6 @@ environment:
         public_ip: true                   # optional: default=false
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
         cloudinit:                        # optional: default=<none>
-          ssh_authorized_keys:
-            - "< key >"
           runcmd:
             - "< cmd >"
           bootcmd:
