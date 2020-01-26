@@ -9,12 +9,12 @@ Needing a way to express both cloud creation and orchestration in a single succi
 environment:
   hardware:
     servers:
-      - role: "lb"
-        image: "< openstack image name >"
-        flavor: "< openstack flavor >"
-        public_ip: true # if omitted - defaults to false
-        hostname: "lb01.lwclient.net" # if omitted will be auto-generated
-        cloudinit:
+      - role: "lb"                        # required
+        image: "< openstack image name >" # required
+        flavor: "< openstack flavor >"    # required
+        public_ip: true                   # optional: default=false
+        hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
+        cloudinit:                        # optional: default=<none>
           ssh_authorized_keys:
             - "< key >"
           runcmd:
