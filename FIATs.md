@@ -18,6 +18,8 @@ environment:
             - "< key >"
           runcmd:
             - "< cmd >"
+          bootcmd:
+            - "< cmd >"
       - role: "fs"
         image: "< openstack image name >"
         flavor: "< openstack flavor >"
