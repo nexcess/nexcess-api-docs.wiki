@@ -15,7 +15,7 @@ environment:
         public_ip: true                   # optional: default=false
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
         cloudinit:                        # optional: default=<none>
-          runcmd:
+          runcmd:                         # only 'runcmd' support (for now)
             - "< cmd >"
       - role: "fs"
         image: "< openstack image name >"
