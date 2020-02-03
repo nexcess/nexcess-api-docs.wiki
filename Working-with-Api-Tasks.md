@@ -38,7 +38,7 @@ Served-By: nwdev-web01-int
 }
 ```
 
-Note the `Location` header, which indicates you should see another URL for the result. This is the endpoint to poll (note this URL is also found in the task's `metadata.uri`). The response will describe the api task and its current state:
+Note the `Location` header, which indicates you should see another URL for the result. This is the endpoint to poll (note this URL is also found in the payload's `$.metadata.uri`). The response will describe the api task and its current state:
 ```
 {
   "id": 1234,
