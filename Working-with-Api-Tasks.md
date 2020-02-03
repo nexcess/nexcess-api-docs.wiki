@@ -12,7 +12,7 @@ In an asynchronous request, the request causes an _api task_ to be created and p
 
 For example, nearly all non-GET requests (such as `POST ssh-key` or `DELETE api-token/6789`) are asynchronous, and the Api response will use the http status 202 "Accepted" to indicate that it's received your instructions and begun working on them.
 
-Note, while "Accepted" means your request seems to be reasonable and correct, it does not guarantee the task will be completed successfully. You need to check on the result once it's done. Progress can be monitored in several ways: by _polling_ the api-task endpoint, by defining a _webhook_, or by subscribing to _websocket notifications_.
+Note, while "Accepted" means your request seems to be reasonable and correct, it does not guarantee the task will be completed successfully. You need to check on the result once it's done. Progress can be monitored in several ways: by [_polling_](#polling) the api-task endpoint, by defining a [_webhook_](#webhooks), or by subscribing to [_websocket notifications_](#websocket-notifications).
 
 ### Polling
 
