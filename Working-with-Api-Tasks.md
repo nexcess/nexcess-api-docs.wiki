@@ -87,6 +87,21 @@ The api task's `status` will indicate its progress:
 
 The api task's `resource` describes the resource (if any) that the task is operating on. You can use the `resource.metadata.uri` to GET more details about its current state. Note that in some cases (e.g., while processing the creation of a new resource), the `resource` may be `null`.
 
+### Webhooks
+
+Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST callbacks. When a api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
+
+- string `_webhook_url` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
+- string `_webhook_type` (optional): The desired content-type; one of `json` (application/json (default)) or `form` (application/x-www-form-urlencoded).
+- array `_webhook_data` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
+
+When the task completes, if a webhook URL was provided, the Api will send a payload with three items:
+- `api_task`: A summary of the api task. This is the same payload as delivered with the initial 201 response, but the status will be one of `success`|`rejected`|`failure`.
+- `resource`: A full description of the resource the task was operating on (if any). This is the same payload used for "show" responses - i.e., if you made a GET request for the resource.
+- `user_data`: The data that was provided via `_webhook_data` (if any), unmodified.
+
+If the Api is unable to perform the webhook - for example, if the webhook url was invalid, unreachable, or returned an error response - then the error will be logged on the api task. The webhook will not be retried.
+
 ### Websocket Notifications
 
 The portal website subscribes to all notifications that are applicable to the logged-in user, which includes api-task progress. These notifications will be labeled "api-task:update" and look something like this:
