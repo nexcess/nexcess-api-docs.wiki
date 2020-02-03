@@ -89,7 +89,7 @@ The api task's `resource` describes the resource (if any) that the task is opera
 
 ### Webhooks
 
-Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST callbacks. When a api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
+Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST callbacks. When an api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
 
 - string `_webhook_url` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
 - string `_webhook_type` (optional): The desired content-type; one of `json` (application/json (default)) or `form` (application/x-www-form-urlencoded).
