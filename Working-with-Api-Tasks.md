@@ -78,14 +78,14 @@ Note the `Location` header, which indicates you should see another URL for the r
 }
 ```
 
-The api task's `status` will indicate its progress:
+The api task's `$.status` will indicate its progress:
   - "pending": work has not yet begun.
   - "processing": work is still ongoing.
   - "rejected": the task has failed due to bad inputs (e.g., choosing a mismatched or disallowed package), or to failed prerequisites (choosing a valid cloud, but the cloud happens to be in maintenance mode).
   - "failure": the task has failed due to an internal error.
   - "success": the task completed successfully.
 
-The api task's `resource` describes the resource (if any) that the task is operating on. You can use the `resource.metadata.uri` to GET more details about its current state. Note that in some cases (e.g., while processing the creation of a new resource), the `resource` may be `null`.
+The api task's `$.resource` describes the resource (if any) that the task is operating on. You can use the `$.resource.metadata.uri` to GET more details about its current state. Note that in some cases (e.g., while processing the creation of a new resource), the `resource` may be `null`.
 
 ### Webhooks
 
@@ -135,7 +135,7 @@ The portal website subscribes to all notifications that are applicable to the lo
 ]
 ```
 
-The specifics of the update are found in the event `data` object. Some items of interest:
+The specifics of the update are found in the event `$.1.data` object. Some items of interest:
 
 - `action`: this is the action that the task performs.
 
