@@ -96,7 +96,7 @@ Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST
 - array `_webhook_data` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
 
 When the task completes, if a webhook URL was provided, the Api will send a payload with three items:
-- `api_task`: A summary of the api task. This is the same payload as delivered with the initial 201 response, but the status will be one of `success`|`rejected`|`failure`.
+- `api_task`: A summary of the api task. This is the same payload as delivered with the initial 202 "Accepted" response, but the status will be one of `success`|`rejected`|`failure`.
 - `resource`: A full description of the resource the task was operating on (if any). This is the same payload used for "show" responses - i.e., if you made a GET request for the resource.
 - `user_data`: The data that was provided via `_webhook_data` (if any), unmodified.
 
