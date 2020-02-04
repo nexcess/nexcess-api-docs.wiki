@@ -93,7 +93,7 @@ Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST
 
 - string `_webhook_url` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
 - string `_webhook_type` (optional): The desired content-type; one of `json` (application/json (default)) or `form` (application/x-www-form-urlencoded).
-- array `_webhook_data` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
+- mixed `_webhook_data` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
 
 When the task completes, if a webhook URL was provided, the Api will send a payload with three items:
 - `api_task`: A summary of the api task. This is the same payload as delivered with the initial 202 "Accepted" response, but the status will be one of `success`|`rejected`|`failure`.
