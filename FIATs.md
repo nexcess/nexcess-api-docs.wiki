@@ -14,6 +14,7 @@ environment:
         flavor: "< openstack flavor >"    # required: must be valid in OpenStack
         public_ip: true                   # optional: default=false
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
+        volume_type: "default"            # optional: "default" == local storage, "rbd-1" == ceph
         cloudinit:                        # optional: default=<none>
           runcmd:                         # only 'runcmd' support (for now)
             - "< cmd >"
