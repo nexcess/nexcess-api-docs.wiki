@@ -13,6 +13,8 @@ environment:
         image: "< openstack image name >" # required: must be valid in OpenStack
         flavor: "< openstack flavor >"    # required: must be valid in OpenStack
         public_ip: true                   # optional: default=false
+        password: true                    # optional: auto-generate password and allow password login ssh? default=false
+        ssh_keys: [< key_id >, < ... >]   # optional: List of ssh key ids for authorized_keys. default=[]
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
         volume_type: "default"            # optional: "default" == local storage, "rbd-1" == ceph
         volume_size: 50                   # optional: Size of boot volume in GB. Defaults to flavor disk size
