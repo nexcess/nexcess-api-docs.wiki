@@ -15,6 +15,7 @@ environment:
         public_ip: true                   # optional: default=false
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
         volume_type: "default"            # optional: "default" == local storage, "rbd-1" == ceph
+        volume_size: 50                   # optional: Size of boot volume in GB. Defaults to flavor disk size
         cloudinit:                        # optional: default=<none>
           runcmd:                         # only 'runcmd' support (for now)
             - "< cmd >"
