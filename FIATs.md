@@ -12,7 +12,8 @@ environment:
       - role: "lb"                        # required: [a-zA-Z]+
         image: "< openstack image name >" # required: must be valid in OpenStack
         flavor: "< openstack flavor >"    # required: must be valid in OpenStack
-        public_ip: true                   # optional: default=false
+        network_type: "nat|public"        # optional: default=nat. "public" should be used for MH to ensure > 1 IP allowed 
+        public_ipv4_count: 0              # optional: number of public IPs to assign to the primary interface.  If NAT network_type is used then this value can only be 1
         password: true                    # optional: auto-generate password and allow password login ssh? default=false
         ssh_keys: [< id >, ... ]          # optional: List of ssh key ids for authorized_keys. default=[]
         hostname: "lb01.lwclient.net"     # optional: default=auto-generate a hostname
