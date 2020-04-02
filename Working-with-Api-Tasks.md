@@ -89,11 +89,19 @@ The api task's `$.resource` describes the resource (if any) that the task is ope
 
 ### Webhooks
 
-Since version 0.4.0, all Api Tasks support user-defined "webhooks," or HTTP POST callbacks. When an api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
+Since version 0.5.0, all queued Api Tasks (all endpoints that return 202 Accepted) support user-defined "webhooks," or HTTP POST callbacks. When the api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
 
-- string `_webhook_url` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
-- string `_webhook_type` (optional): The desired content-type; one of `json` (application/json (default)) or `form` (application/x-www-form-urlencoded).
-- mixed `_webhook_data` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
+- string `_webhook[url]` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
+- array `_webhook[auth]` (optional): Authentication instructions.
+- string `_webhook[auth][type]` (optional): One of `basic`|`digest`|`bearer`.
+- string `_webhook[auth][username]` (required if webhook.auth.type=basic,digest): Username.
+- string `_webhook[auth][password]` (required if webhook.auth.type=basic,digest): Password.
+- string `_webhook[auth][token]` (required if webhook.auth.type=bearer): Bearer token.
+- string `_webhook[type]` (optional): The desired content-type; one of `json` (application/json (default)), `form-params` (application/x-www-form-urlencoded), or `multipart` (multipart/form-data).
+- array `_webhook[user_data]` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. The api does not care about or process/store this data in any way.
+
+Clients may also store Webhooks for regular use (@see webhook:add). Stored Webhooks may "listen" for specific resources:actions, or be invoked by name:
+- string `_webhook[name]` (optional): Name of the stored Webhook to invoke.
 
 When the task completes, if a webhook URL was provided, the Api will send a payload with three items:
 - `api_task`: A summary of the api task. This is the same payload as delivered with the initial 202 "Accepted" response, but the status will be one of `success`|`rejected`|`failure`.
