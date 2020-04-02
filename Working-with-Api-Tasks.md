@@ -92,7 +92,6 @@ The api task's `$.resource` describes the resource (if any) that the task is ope
 Since version 0.5.0, all queued Api Tasks (all endpoints that return 202 Accepted) support user-defined "webhooks," or HTTP POST callbacks. When the api task is completed, a POST request is sent to the webhook URL, providing information about how the task was resolved. To define a webhook, pass the following input(s) along with the initial request:
 
 - string `_webhook[url]` (required): The fully-qualified URL the webhook should POST to. Currently, only https is supported.
-- array `_webhook[auth]` (optional): Authentication instructions.
 - string `_webhook[auth][type]` (optional): One of `basic`|`digest`|`bearer`.
 - string `_webhook[auth][username]` (required if webhook.auth.type=basic,digest): Username.
 - string `_webhook[auth][password]` (required if webhook.auth.type=basic,digest): Password.
