@@ -105,7 +105,7 @@ Clients may also store Webhooks for regular use (@see webhook:add). Stored Webho
 When the task completes, if a webhook URL was provided, the Api will send a payload with three items:
 - `api_task`: A summary of the api task. This is the same payload as delivered with the initial 202 "Accepted" response, but the status will be one of `success`|`rejected`|`failure`.
 - `resource`: A full description of the resource the task was operating on (if any). This is the same payload used for "show" responses - i.e., if you made a GET request for the resource.
-- `user_data`: The data that was provided via `_webhook_data` (if any), unmodified.
+- `user_data`: The data that was provided via `_webhook[user_data]` (if any), unmodified.
 
 If the Api is unable to perform the webhook - for example, if the webhook url was invalid, unreachable, or returned an error response - then the error will be logged on the api task. **The webhook will not be retried.** Note this means you may wish to track your requests and follow up on those that do not POST back to your defined webhooks.
 
