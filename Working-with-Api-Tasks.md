@@ -96,7 +96,7 @@ Since version 0.5.0, all queued Api Tasks (all endpoints that return 202 Accepte
 - string `_webhook[auth][username]` (required if webhook.auth.type=basic,digest): Username.
 - string `_webhook[auth][password]` (required if webhook.auth.type=basic,digest): Password.
 - string `_webhook[auth][token]` (required if webhook.auth.type=bearer): Bearer token.
-- string `_webhook[type]` (optional): The desired content-type; one of `json` (application/json (default)), `form-params` (application/x-www-form-urlencoded), or `multipart` (multipart/form-data).
+- string `_webhook[type]` (optional): The desired content-type; one of `json` (application/json (default)), `form_params` (application/x-www-form-urlencoded), or `multipart` (multipart/form-data).
 - array `_webhook[user_data]` (optional): Arbitrary, user-defined data to be returned as-is with the webhook. Scalar data will be wrapped in an array, but the api does not care about or process/store this data in any other way.
 
 Clients may also store Webhooks for regular use (@see webhook:add). Stored Webhooks may "listen" for specific resources:actions, or be invoked by name:
