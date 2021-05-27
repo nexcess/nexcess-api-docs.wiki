@@ -111,6 +111,8 @@ If the Api is unable to perform the webhook - for example, if the webhook url wa
 
 ### Websocket Notifications
 
+> Note, websocket notifications are intended for internal use by the customer portal. They're not convenient for general client use, and are NOT guaranteed to remain stable or available.  ; )
+
 The portal website subscribes to all notifications that are applicable to the logged-in user, which includes api-task progress. These notifications will be labeled "api-task:update" and look something like this:
 ```
 [
